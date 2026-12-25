@@ -5,6 +5,9 @@
 <title>बहरागोड़ा मार्केट वायरल चैलेंज - जीतें ₹2,000 वाउचर और फ्री रिचार्ज</title>
 <link rel="icon" href="https://iili.io/oIW0Ilj.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 :root{--bg:#070b14;--c1:#111827;--c2:#182235;--bd:rgba(255,255,255,.1);--gd:#f59e0b;--gb:#fbbf24;--gn:#10b981;--tx:#f8fafc;--mt:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -56,7 +59,7 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:radial-gradient(ci
 .tk-ic{width:30px;height:30px;border-radius:9px;background:rgba(225,48,108,.18);color:#f472b6;display:grid;place-items:center;flex-shrink:0}
 .tk.done .tk-ic{background:#10b981;color:#fff}
 .tk-t{font-size:13px;font-weight:700;line-height:1.3}.tk-s{font-size:11px;color:var(--mt)}
-.tk-btn{flex-shrink:0;border:none;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#e1306c,#f56040);color:#fff;text-decoration:none}
+.tk-btn{flex-shrink:0;border:none;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#e1306c,#f56040);color:#fff}
 .tk.done .tk-btn{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)}
 .tk-bar{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#f9a8d4;margin-bottom:9px}
 .vw{border-radius:13px;overflow:hidden;background:#020617;border:1px solid var(--bd);margin-bottom:10px}
@@ -132,19 +135,20 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:radial-gradient(ci
     </div>
   </section>
 
+  <!-- 7/7 पूरा होने पर फाइनल कन्फर्मेशन (सीधा Firebase में सेव होगा) -->
   <section id="cb" class="cb">
     <h2 style="font-size:19px;font-weight:900">बधाई हो! आपकी 7 दिन की स्ट्रीक पूरी हुई</h2>
-    <p style="font-size:13px;color:#cbd5e1;margin-top:4px">आप लकी 10 विजेताओं की लिस्ट में शामिल होने के लिए तैयार हैं। नीचे दिया गया क्लेम कोड व्हाट्सएप पर भेजकर अपनी एंट्री पक्की करें।</p>
+    <p style="font-size:13px;color:#cbd5e1;margin-top:4px">आप लकी 10 विजेताओं की लिस्ट में शामिल होने के लिए तैयार हैं। नीचे बटन दबाकर अपनी फाइनल एंट्री ऑनलाइन सबमिट करें।</p>
     <div id="ccode" class="ccode">BGM-L10-0000</div>
-    <button id="cwa" class="btn bg" type="button">व्हाट्सएप पर एंट्री कन्फर्म करें</button>
+    <button id="cSave" class="btn bg" type="button">फाइनल एंट्री ऑनलाइन कन्फर्म करें</button>
   </section>
 
   <!-- कदम 1: नाम और नंबर -->
   <section class="card">
-    <div class="sh"><div class="sn">1</div><div><div class="st">अपना नाम और नंबर दर्ज करें</div><div class="ss">ताकि आपकी 7 दिन की स्ट्रीक सुरक्षित रहे</div></div></div>
+    <div class="sh"><div class="sn">1</div><div><div class="st">अपना नाम और नंबर दर्ज करें</div><div class="ss">ताकि आपकी 7 दिन की स्ट्रीक सुरक्षित सेव रहे</div></div></div>
     <form id="pf">
       <div class="ig"><label class="il" for="un">आपका पूरा नाम</label><input id="un" class="in" type="text" placeholder="जैसे: राहुल महतो" required></div>
-      <div class="ig"><label class="il" for="up">व्हाट्सएप नंबर</label><input id="up" class="in" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required></div>
+      <div class="ig"><label class="il" for="up">मोबाइल / व्हाट्सएप नंबर</label><input id="up" class="in" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required></div>
       <button class="btn bp" type="submit">चैलेंज शुरू करें</button>
     </form>
     <div id="ps" class="uc hid">
@@ -153,7 +157,7 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:radial-gradient(ci
     </div>
   </section>
 
-  <!-- कदम 2: ज़रूरी इंस्टाग्राम टास्क (लकी 10 के लिए अनिवार्य) -->
+  <!-- कदम 2: ज़रूरी इंस्टाग्राम टास्क -->
   <section class="card ig-card">
     <div class="sh">
       <div class="sn p">2</div>
@@ -226,15 +230,14 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:radial-gradient(ci
     <div id="sg" class="sg"></div>
   </section>
 
-  <!-- कदम 5: पोस्ट लिंक सबमिट -->
+  <!-- कदम 5: पोस्ट लिंक सबमिट (ऑटो Firebase सेव) -->
   <section class="card">
-    <div class="sh"><div class="sn">5</div><div><div class="st">आज के पोस्ट का लिंक जमा करें</div><div class="ss">वीडियो डाउनलोड करके पोस्ट करने के बाद उसका लिंक यहाँ पेस्ट करें</div></div></div>
+    <div class="sh"><div class="sn">5</div><div><div class="st">आज के पोस्ट का लिंक जमा करें</div><div class="ss">लिंक सबमिट करते ही आपका रिकॉर्ड ऑनलाइन सेव हो जाएगा</div></div></div>
     <form id="lf">
       <div class="ig"><label class="il" for="pl">आपके फेसबुक या इंस्टाग्राम पोस्ट का लिंक</label><input id="pl" class="in" type="url" placeholder="https://www.facebook.com/... या instagram.com/..." required></div>
       <button id="slBtn" class="btn bg" type="submit"><span id="slT">दिन 1 की स्ट्रीक लॉक करें</span></button>
     </form>
     <div id="ls" class="msg"></div>
-    <button id="swa" class="btn bo hid" type="button" style="margin-top:9px">एडमिन को व्हाट्सएप पर प्रूफ भेजें</button>
     <div id="hl" class="hl"></div>
   </section>
 
@@ -304,26 +307,72 @@ body{font-family:'Noto Sans Devanagari',sans-serif;background:radial-gradient(ci
 <div class="bar"><div class="bi2"><button id="shBtn" class="btn bp" type="button" style="padding:11px;font-size:13.5px">दोस्तों और व्हाट्सएप ग्रुप में शेयर करें</button></div></div>
 
 <script>
-/* ====== अपनी सेटिंग्स यहाँ बदलें ====== */
+/* ====== सेटिंग्स और फायरबेस कॉन्फ़िग ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBerRYzu1EZ5U4CJBHsRl48a8RL2t9opw0",
+  authDomain: "trade-abhyaas.firebaseapp.com",
+  databaseURL: "https://trade-abhyaas-default-rtdb.firebaseio.com",
+  projectId: "trade-abhyaas",
+  storageBucket: "trade-abhyaas.firebasestorage.app",
+  messagingSenderId: "405196911070",
+  appId: "1:405196911070:web:efb750bdcf6e0639226d4f",
+  measurementId: "G-6EYKF3S5VB"
+};
+
 const CFG = {
-  WA: "919876543210", // अपना व्हाट्सएप नंबर (91 के साथ)
-  VIDEO_MP4: "promo.mp4", // GitHub पर अपलोड की गई वीडियो का सही नाम
+  SITE_URL: "https://go-baharagora-market-viral.onrender.com",
+  VIDEO_MP4: "promo.mp4",
   IG_PROFILE: "https://www.instagram.com/baharagora_market?lqvp=ODZsZ3p3dnpzbjh2",
   REEL_URL: "https://www.instagram.com/reel/DhXHSZ8CBtO/?knvt=MTNmcHZpNG0zZTZ6dQ==",
-  STRICT_DAY: true, // टेस्ट के लिए false, लाइव करने के लिए true रखें
-  CAPTION: "बहरागोड़ा वालों अब घर बैठे सामान मंगवाएं बहरागोड़ा मार्केट से! तेज़ डिलीवरी और बढ़िया दाम।\nइंस्टा फॉलो करें: @baharagora_market\nऑर्डर करें: https://baharagora-market.onrender.com\n#बहरागोड़ा #BaharagoraMarket #Jharkhand"
+  STRICT_DAY: true, // टेस्ट के लिए false, लाइव के लिए true रखें
+  CAPTION: "बहरागोड़ा वालों अब घर बैठे सामान मंगवाएं बहरागोड़ा मार्केट से! तेज़ डिलीवरी और बढ़िया दाम।\nइंस्टा फॉलो करें: @baharagora_market\nऑफर लिंक: https://go-baharagora-market-viral.onrender.com\n#बहरागोड़ा #BaharagoraMarket #Jharkhand",
+  SHARE_MSG: "अरे भाई जल्दी देखो! मेरे दोस्त को अभी-अभी 1 महीने का फ्री रिचार्ज मिल चुका है, चलो हम भी लेते हैं!\nसाथ ही बहरागोड़ा मार्केट की तरफ से लकी 10 लोगों को ₹2,000 तक का फ्लिपकार्ट वाउचर भी मिल रहा है।\nजल्दी इस लिंक पर क्लिक करो और अपना नंबर डालो:\nhttps://go-baharagora-market-viral.onrender.com"
 };
-/* ===================================== */
 
-const K="bgm_final_v3", CK="bgm_live_cnt_v1", RK="bgm_rc_bar_v1", $=id=>document.getElementById(id);
-let st=JSON.parse(localStorage.getItem(K)||'{"n":"","p":"","e":[],"c":"","t":[0,0,0]}');
+let fsDb = null, rtDb = null;
+try {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  fsDb = firebase.firestore();
+  rtDb = firebase.database();
+} catch (e) {}
+
+const K="bgm_final_v4", CK="bgm_live_cnt_v1", RK="bgm_rc_bar_v1", DK="bgm_dev_id", $=id=>document.getElementById(id);
+let devId=localStorage.getItem(DK)||("u_"+Date.now()+"_"+Math.floor(Math.random()*9999));
+localStorage.setItem(DK,devId);
+
+let st=JSON.parse(localStorage.getItem(K)||'{"n":"","p":"","e":[],"c":"","t":[0,0,0],"cl":false}');
 if(!st.t)st.t=[0,0,0];
 let rc=JSON.parse(localStorage.getItem(RK)||'{"num":"","sim":"Jio","pct":0,"sh":0}');
-let lastE=null, speaking=false, animTimer=null;
+let speaking=false, animTimer=null;
+
 const save=()=>localStorage.setItem(K,JSON.stringify(st));
 const saveRc=()=>localStorage.setItem(RK,JSON.stringify(rc));
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const toast=m=>{let t=$("tst");t.textContent=m;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),2800)};
+
+// Firebase में सीधा ऑटो-सेव (Firestore + Realtime Database दोनों में)
+function syncFirebase(act){
+  let uid=(st.p||rc.num||devId).replace(/[^a-zA-Z0-9_-]/g,"");
+  let payload={
+    uid:uid,
+    name:st.n||"",
+    phone:st.p||"",
+    instaTasks:{follow:!!st.t[0],like:!!st.t[1],story:!!st.t[2],done:st.t.filter(Boolean).length},
+    streakCount:st.e.length,
+    postLinks:st.e,
+    claimCode:st.c||"",
+    claimConfirmed:!!st.cl,
+    rechargeNumber:rc.num||"",
+    rechargeSim:rc.sim||"Jio",
+    rechargeShares:rc.sh||0,
+    rechargePercent:fmtPct(rc.pct),
+    lastAction:act||"update",
+    updatedAt:new Date().toISOString()
+  };
+  let p1=fsDb?fsDb.collection("viral_challenge_users").doc(uid).set(payload,{merge:true}).catch(()=>{}):Promise.resolve();
+  let p2=rtDb?rtDb.ref("viral_challenge_users/"+uid).update(payload).catch(()=>{}):Promise.resolve();
+  return Promise.all([p1,p2]);
+}
 
 // लाइव काउंटर (धीरे-धीरे लगातार बढ़ता रहेगा)
 let cnt=parseInt(localStorage.getItem(CK)||"154",10);
@@ -337,7 +386,7 @@ $("capPre").textContent=CFG.CAPTION;
 $("igReelBtn").href=CFG.REEL_URL;
 
 // ऊपर का स्पीकर बटन (पूरा हिंदी में पढ़कर सुनाएगा)
-const SPEECH_TEXT="बहरागोड़ा मार्केट में आपका स्वागत है। बहरागोड़ा वालों के लिए धमाकेदार वायरल चैलेंज शुरू हो गया है। लकी 10 विजेताओं को दो हजार रुपये तक का फ्लिपकार्ट शॉपिंग वाउचर मिलेगा। लकी विजेता बनने के लिए आपको सबसे पहले अपना नाम और व्हाट्सएप नंबर दर्ज करना है। इसके बाद बहरागोड़ा मार्केट के इंस्टाग्राम आईडी को फॉलो करना है, हमारी ऑफिशियल रील को लाइक करना है और उस रील को अपनी इंस्टाग्राम स्टोरी में लगाना है। फिर नीचे दिए गए बटन से वीडियो डाउनलोड करके लगातार 7 दिन तक अपने फेसबुक या इंस्टाग्राम आईडी पर पोस्ट करना है और हर दिन अपने पोस्ट का लिंक यहाँ जमा करना है। इसके अलावा नीचे एक महीने का फ्री रिचार्ज ऑफर भी है, जहाँ अपना नंबर डालकर इस मैसेज को कॉन्टैक्ट्स और ग्रुप्स में शेयर करके आप लाइन को सौ प्रतिशत पूरा कर सकते हैं। धन्यवाद।";
+const SPEECH_TEXT="बहरागोड़ा मार्केट में आपका स्वागत है। बहरागोड़ा वालों के लिए धमाकेदार वायरल चैलेंज शुरू हो गया है। लकी 10 विजेताओं को दो हजार रुपये तक का फ्लिपकार्ट शॉपिंग वाउचर मिलेगा। लकी विजेता बनने के लिए सबसे पहले अपना नाम और मोबाइल नंबर दर्ज करें। इसके बाद बहरागोड़ा मार्केट के इंस्टाग्राम आईडी को फॉलो करें, हमारी ऑफिशियल रील को लाइक करें और उसे अपनी इंस्टाग्राम स्टोरी में लगाएं। फिर नीचे बटन से वीडियो डाउनलोड करके लगातार 7 दिन तक अपने फेसबुक या इंस्टाग्राम आईडी पर पोस्ट करें और रोज़ अपना लिंक यहाँ जमा करें। नीचे एक महीने का फ्री रिचार्ज ऑफर भी है, जहाँ अपना नंबर सेव करके दोस्तों और ग्रुप में शेयर करने पर आप लाइन सौ प्रतिशत पूरी कर सकते हैं। धन्यवाद।";
 $("spk").onclick=()=>{
   if(!("speechSynthesis"in window))return toast("आपका ब्राउज़र बोलकर सुनाने को सपोर्ट नहीं करता");
   if(speaking){speechSynthesis.cancel();speaking=false;$("spk").classList.remove("on");$("spkT").textContent="सुनें";return}
@@ -348,22 +397,24 @@ $("spk").onclick=()=>{
   speaking=true;$("spk").classList.add("on");$("spkT").textContent="रोकें";speechSynthesis.speak(u);
 };
 
-// प्रोफ़ाइल
+// प्रोफ़ाइल सेव -> Firebase में ऑटो-सेव
 function renProf(){
   if(st.n&&st.p){$("pf").classList.add("hid");$("ps").classList.remove("hid");$("sn").textContent=st.n;$("sp").textContent="+91 "+st.p}
   else{$("pf").classList.remove("hid");$("ps").classList.add("hid")}
 }
-$("pf").onsubmit=e=>{
+$("pf").onsubmit=async e=>{
   e.preventDefault();let n=$("un").value.trim(),p=$("up").value.replace(/\D/g,"");
   if(n.length<2)return toast("कृपया अपना सही नाम लिखें");
-  if(p.length!==10)return toast("10 अंकों का सही व्हाट्सएप नंबर डालें");
+  if(p.length!==10)return toast("10 अंकों का सही मोबाइल नंबर डालें");
   st.n=n;st.p=p;save();
   if(!rc.num){rc.num=p;saveRc();renRc()}
-  renAll();toast("स्वागत है "+n+"! अब इंस्टाग्राम के 3 ज़रूरी टास्क पूरे करें।");
+  renAll();
+  await syncFirebase("register");
+  toast("स्वागत है "+n+"! आपकी जानकारी सुरक्षित सेव हो गई। अब 3 इंस्टाग्राम टास्क पूरे करें।");
 };
 $("ep").onclick=()=>{$("un").value=st.n;$("up").value=st.p;$("pf").classList.remove("hid");$("ps").classList.add("hid")};
 
-// इंस्टाग्राम 3 ज़रूरी टास्क
+// इंस्टाग्राम 3 ज़रूरी टास्क -> Firebase में ऑटो-सेव
 const TK_TX=["फॉलो करें","लाइक करें","स्टोरी लगाएं"];
 function renTasks(){
   let done=0;
@@ -379,7 +430,7 @@ document.querySelectorAll(".tk-btn").forEach(btn=>{
     let i=parseInt(btn.dataset.t,10), u=btn.dataset.u==="ig"?CFG.IG_PROFILE:CFG.REEL_URL;
     window.open(u,"_blank");
     setTimeout(()=>{
-      st.t[i]=1;save();renTasks();
+      st.t[i]=1;save();renTasks();syncFirebase("insta_task_"+(i+1));
       let c=st.t.filter(Boolean).length;
       toast(c===3?"बढ़िया! तीनों इंस्टाग्राम टास्क पूरे हो गए। अब वीडियो डाउनलोड करें!":"टास्क "+c+"/3 पूरा हुआ! बाकी भी जल्दी पूरे करें।");
     },1100);
@@ -427,20 +478,23 @@ function renStreak(){
   }
   $("slBtn").disabled=d>=7;$("slBtn").style.opacity=d>=7?.6:1;
   $("slT").textContent=d>=7?"सभी 7 दिन पूरे हो गए!":"दिन "+(d+1)+" की स्ट्रीक लॉक करें";
-  if(d>=7){if(!st.c){st.c="BGM-L10-"+Math.floor(1000+Math.random()*9000);save()}$("ccode").textContent=st.c;$("cb").classList.add("show")}
-  else{$("cb").classList.remove("show")}
+  if(d>=7){
+    if(!st.c){st.c="BGM-L10-"+Math.floor(1000+Math.random()*9000);save()}
+    $("ccode").textContent=st.c;$("cb").classList.add("show");
+    if(st.cl){$("cSave").textContent="एंट्री सफलतापूर्वक कन्फर्म हो चुकी है";$("cSave").disabled=true;$("cSave").style.opacity=".7"}
+  }else{$("cb").classList.remove("show")}
   let h=$("hl");h.innerHTML="";
   st.e.slice().reverse().forEach(x=>{
     let div=document.createElement("div");div.className="hi";
-    div.innerHTML='<div><strong>दिन '+x.d+'</strong> <span style="color:#94a3b8">('+x.dt+')</span><br><a href="'+x.u+'" target="_blank" rel="noopener">'+x.u+'</a></div><span class="bk">लॉक</span>';
+    div.innerHTML='<div><strong>दिन '+x.d+'</strong> <span style="color:#94a3b8">('+x.dt+')</span><br><a href="'+x.u+'" target="_blank" rel="noopener">'+x.u+'</a></div><span class="bk">सेव</span>';
     h.appendChild(div);
   });
 }
 
-// पोस्ट लिंक सबमिट
-$("lf").onsubmit=e=>{
+// पोस्ट लिंक सबमिट -> सीधा Firebase में सेव
+$("lf").onsubmit=async e=>{
   e.preventDefault();let bx=$("ls");bx.className="msg";
-  if(!st.n||!st.p){bx.textContent="पहले कदम 1 में अपना नाम और व्हाट्सएप नंबर सेव करें।";bx.classList.add("er");return}
+  if(!st.n||!st.p){bx.textContent="पहले कदम 1 में अपना नाम और मोबाइल नंबर सेव करें।";bx.classList.add("er");return}
   if(st.t.filter(Boolean).length<3){bx.textContent="पहले कदम 2 में इंस्टाग्राम फॉलो, रील लाइक और स्टोरी के तीनों टास्क पूरे करें।";bx.classList.add("er");return}
   if(st.e.length>=7){bx.textContent="आपकी 7 दिन की स्ट्रीक पहले ही पूरी हो चुकी है!";bx.classList.add("ok");return}
   let u=$("pl").value.trim();
@@ -449,10 +503,20 @@ $("lf").onsubmit=e=>{
   let td=today();
   if(CFG.STRICT_DAY&&st.e.some(x=>x.dt===td)){bx.textContent="आज की स्ट्रीक लॉक हो चुकी है! अब कल नया पोस्ट करके अगला दिन अनलॉक करें।";bx.classList.add("er");return}
   let nd=st.e.length+1,en={d:nd,u:u,dt:td};
-  st.e.push(en);lastE=en;save();$("pl").value="";renStreak();confetti();
-  bx.textContent="शाबाश! दिन "+nd+" की स्ट्रीक लॉक हो गई। नीचे बटन से एडमिन को व्हाट्सएप पर प्रूफ भेज दें।";
-  bx.classList.add("ok");$("swa").classList.remove("hid");
-  toast(nd===7?"7 दिन पूरे! ऊपर जाकर अपनी एंट्री कन्फर्म करें।":"दिन "+nd+" स्ट्रीक अनलॉक हो गई!");
+  st.e.push(en);save();$("pl").value="";renStreak();confetti();
+  await syncFirebase("day_"+nd+"_link");
+  bx.textContent="शाबाश! दिन "+nd+" की स्ट्रीक लॉक हो गई और आपका लिंक सुरक्षित ऑनलाइन सेव हो गया है।";
+  bx.classList.add("ok");
+  toast(nd===7?"7 दिन पूरे! ऊपर जाकर फाइनल एंट्री कन्फर्म करें।":"दिन "+nd+" स्ट्रीक सेव हो गई!");
+};
+
+// 7/7 फाइनल एंट्री कन्फर्म -> सीधा Firebase में सेव
+$("cSave").onclick=async()=>{
+  let b=$("cSave");b.disabled=true;b.textContent="सेव हो रहा है...";
+  st.cl=true;save();
+  await syncFirebase("final_7day_claim");
+  b.textContent="एंट्री सफलतापूर्वक कन्फर्म हो चुकी है";b.style.opacity=".7";
+  confetti();toast("बधाई हो! आपकी फाइनल एंट्री सिस्टम में कन्फर्म हो गई है।");
 };
 
 // ===== 1 महीने का फ्री रिचार्ज बार (95% तक सामान्य, फिर पॉइंट में, कभी 100% नहीं) =====
@@ -488,10 +552,11 @@ function renRc(){
   $("rcFill").style.width=Math.min(rc.pct,99.5)+"%";
   $("rcLbl").textContent=rc.pct>0?"रिचार्ज प्रोग्रेस (शेयर: "+rc.sh+")":"रिचार्ज प्रोग्रेस बार";
 }
-$("rcSave").onclick=()=>{
+$("rcSave").onclick=async()=>{
   let num=$("rcNum").value.replace(/\D/g,""),sim=$("rcSim").value;
   if(num.length!==10)return toast("कृपया 10 अंकों का सही मोबाइल नंबर डालें");
   rc.num=num;rc.sim=sim;saveRc();renRc();
+  await syncFirebase("recharge_num_save");
   toast("आपका "+sim+" नंबर सेव हो गया! अब शेयर करके लाइन 100% करें।");
 };
 $("rcEdit").onclick=()=>{$("rcSavedBox").classList.add("hid");$("rcNum").focus()};
@@ -501,9 +566,9 @@ $("rcShare").onclick=()=>{
     if(num.length===10){rc.num=num;rc.sim=$("rcSim").value;saveRc()}
     else{let m=$("rcMsg");m.className="msg er";m.textContent="पहले ऊपर अपना 10 अंकों का रिचार्ज मोबाइल नंबर डालकर सेव करें।";$("rcNum").focus();return}
   }
-  let tx="बहरागोड़ा मार्केट का धमाकेदार ऑफर! 1 महीने का फ्री मोबाइल रिचार्ज और लकी 10 लोगों को ₹2,000 तक का फ्लिपकार्ट वाउचर मिल रहा है। मैंने ट्राई किया, आप भी अभी चेक करें:\n"+location.href;
-  window.open("https://wa.me/?text="+encodeURIComponent(tx),"_blank");
+  window.open("https://wa.me/?text="+encodeURIComponent(CFG.SHARE_MSG),"_blank");
   let old=rc.pct;rc.sh=(rc.sh||0)+1;rc.pct=nextRcPct(old,rc.sh);saveRc();
+  syncFirebase("recharge_share_"+rc.sh);
   setTimeout(()=>{
     renRc();animRc(old,rc.pct);
     let m=$("rcMsg");m.className="msg ok";
@@ -517,21 +582,9 @@ $("rcClaim").onclick=()=>{
   m.textContent="अभी सिर्फ "+fmtPct(rc.pct)+" पूरा हुआ है! 100% होने पर ही रिचार्ज क्लेम खुलेगा, कृपया और दोस्तों व ग्रुप में शेयर करें।";
 };
 
-// व्हाट्सएप प्रूफ, क्लेम और शेयर
-$("swa").onclick=()=>{
-  let x=lastE||st.e[st.e.length-1];if(!x)return;
-  let m="*बहरागोड़ा मार्केट 7-दिन स्ट्रीक एंट्री*\nनाम: "+st.n+"\nनंबर: "+st.p+"\nइंस्टा फॉलो/लाइक/स्टोरी: पूरा ("+st.t.filter(Boolean).length+"/3)\nदिन: "+x.d+" / 7\nतारीख: "+x.dt+"\nपोस्ट लिंक: "+x.u;
-  window.open("https://wa.me/"+CFG.WA+"?text="+encodeURIComponent(m),"_blank");
-};
-$("cwa").onclick=()=>{
-  let ls=st.e.map(x=>"दिन "+x.d+" ("+x.dt+"): "+x.u).join("\n");
-  let m="*लकी 10 विजेता एंट्री - 7/7 स्ट्रीक पूरी*\nक्लेम कोड: "+st.c+"\nनाम: "+st.n+"\nनंबर: "+st.p+"\nइंस्टा टास्क: 3/3 पूरे\n\nसभी 7 पोस्ट लिंक:\n"+ls;
-  window.open("https://wa.me/"+CFG.WA+"?text="+encodeURIComponent(m),"_blank");
-};
-$("shBtn").onclick=async()=>{
-  let tx="बहरागोड़ा वालों के लिए बड़ा मौका! बहरागोड़ा मार्केट को इंस्टाग्राम पर फॉलो करें, रील पोस्ट करें और जीतें ₹2,000 तक का वाउचर + 1 महीने का फ्री रिचार्ज ऑफर। अभी जुड़ें:\n"+location.href;
-  if(navigator.share){try{await navigator.share({title:"बहरागोड़ा मार्केट वायरल चैलेंज",text:tx,url:location.href});return}catch(e){}}
-  window.open("https://wa.me/?text="+encodeURIComponent(tx),"_blank");
+// नीचे का व्हाट्सएप ग्रुप शेयर बटन (नया साइट लिंक + दोस्त को फ्री रिचार्ज मैसेज)
+$("shBtn").onclick=()=>{
+  window.open("https://wa.me/?text="+encodeURIComponent(CFG.SHARE_MSG),"_blank");
 };
 
 // कन्फेटी
